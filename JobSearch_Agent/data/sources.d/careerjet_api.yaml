@@ -1,0 +1,22 @@
+# Careerjet partner API v4. PUBLISHER PROGRAM TERMS: read before enabling. Needs real end-user IP and UA.
+sources:
+  - id: careerjet_api
+    enabled: true
+    display_name: Careerjet
+    kind: aggregator
+    trust: medium
+    access: [rest]
+    rest:
+      adapter: careerjet
+      base_url: "https://search.api.careerjet.net/v4/query"
+      auth_style: basic_key_colon               # Authorization: Basic base64("<key>:")
+      params_static: {sort: date, page_size: "50", fragment_size: "500"}
+      max_offset: 999
+      locale_map: {us: en_US, gb: en_GB, ca: en_CA, au: en_AU, de: de_DE, fr: fr_FR, in: en_IN, nl: nl_NL, it: it_IT}   # VERIFY supported codes
+      description_truncated: true
+    auth:
+      env: [CAREERJET_API_KEY, CAREERJET_USER_IP, CAREERJET_USER_AGENT]   # user_ip/user_agent are REQUIRED by the API (honest values only)
+      pool: false
+    eligibility: {categories: [all]}
+    limits: {requests_per_second: 1, max_requests_per_run: 10}
+    review: {status: pending, terms_url: "https://www.careerjet.com/partners/", reviewed_on: "", notes: "confirm personal/internal use is allowed; results use tracking redirects"}

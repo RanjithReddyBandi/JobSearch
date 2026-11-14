@@ -1,0 +1,214 @@
+Build a Job Search Orchestrator, but for Forward Deployed Engineer (FDE) or any role provided via CLI input.
+
+The orchestrator must:
+
+Accept inputs:
+
+role (mandatory)
+
+location (optional)
+
+max_records (default = 100)
+
+Retrieve recently posted jobs from multiple job sources:
+
+LinkedIn
+
+Indeed
+
+Wellfound
+
+Company career pages
+
+Any MCP‑enabled job API
+
+Extract:
+
+Job title
+
+Company
+
+Location
+
+Posted date
+
+Job description
+
+Contact email
+
+Recruiter details
+
+Role type (Permanent / Full‑time / Contract)
+
+Job URL
+
+Save final output into an Excel file using LangChain document loaders + Pandas.
+
+Agents must run:
+
+Independently via CLI
+
+Inside LangGraph with shared unified state
+
+With MCP server + client tools
+
+🧠 Agents Required (5 Total)
+1. Role & Query Normalizer Agent
+Cleans user input
+
+Normalizes role names
+
+Expands synonyms (e.g., FDE → Forward Deployed Engineer → Implementation Engineer)
+
+Prepares search queries
+
+2. Job Source Discovery Agent
+Identifies which job sources to query
+
+Uses MCP tools for:
+
+LinkedIn API
+
+Indeed API
+
+Custom job MCP servers
+
+Returns list of active job endpoints
+
+3. Job Scraper Agent
+Uses LangChain tools + MCP clients
+
+Scrapes job listings
+
+Extracts structured fields
+
+Ensures no more than 100 records
+
+Filters by posted date (recent only)
+
+4. Job Classification Agent
+Classifies job type using CATEGORY_ALIASES:
+
+Code
+CATEGORY_ALIASES = {
+  "products": "catalog",
+  "product": "catalog",
+  "orders": "order",
+  "payments": "payment",
+  "stock": "inventory",
+  "delivery": "shipping",
+  "notifications": "notification"
+}
+Determines:
+
+Permanent / Full‑time / Contract
+
+Technical vs non‑technical
+
+Seniority level
+
+5. Excel Export Agent
+Converts final dataset into Pandas DataFrame
+
+Saves to Excel
+
+Ensures correct column schema
+
+Returns file path
+
+📦 Unified State Requirement
+Each agent has its own schema.
+You must:
+
+Define individual agent states
+
+Define a global unified state
+
+Create wrapper functions that translate:
+
+agent_state → unified_state
+
+unified_state → agent_state
+
+All agents must be able to run:
+
+Standalone (CLI mode)
+
+Inside LangGraph (graph orchestration mode)
+
+📌 What You Must Generate
+Produce:
+
+A. Full LangChain + LangGraph Architecture
+Agent definitions
+
+Tools
+
+MCP server/client integration
+
+State machine
+
+Graph nodes + edges
+
+B. Complete Python Code
+LangChain agents
+
+LangGraph workflow
+
+MCP client wrappers
+
+Job scraping logic
+
+Excel export logic
+
+CLI entrypoint
+
+C. Unified State Schema
+JSON schema
+
+Translation wrappers
+
+Error‑handling logic
+
+D. Best Practices
+Retry logic
+
+Rate‑limit handling
+
+Parallel scraping
+
+Deduplication
+
+Validation
+
+Logging
+
+E. Final Output
+A single orchestrator that:
+
+Accepts CLI input
+
+Runs all agents
+
+Produces an Excel file
+
+Works with LangGraph state updates
+
+Works with MCP servers
+
+📌 Output Format
+Respond with:
+
+Architecture overview
+
+Agent definitions
+
+Unified state schema
+
+Wrapper functions
+
+Full code (no placeholders)
+
+Instructions to run CLI + LangGraph
+
+End of Prompt

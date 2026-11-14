@@ -1,0 +1,5 @@
+# Curated company boards (public postings). Slugs only; no secrets.
+# An entry may be a plain slug or {slug, region} (Lever EU tenants: region: eu — VERIFY host).
+greenhouse: []      # e.g. ["examplecompany"]
+lever: []           # e.g. ["examplecompany", {slug: "euexample", region: eu}]
+ashby: []           # last path segment of jobs.ashbyhq.com/<name>

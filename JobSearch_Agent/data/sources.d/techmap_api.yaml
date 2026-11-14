@@ -1,0 +1,27 @@
+# Techmap international job postings via RapidAPI. PAID per job above the free allowance. VERIFY params/fields first.
+sources:
+  - id: techmap_api
+    enabled: true
+    display_name: Techmap (RapidAPI)
+    kind: aggregator
+    trust: medium
+    access: [rest]                        # no MCP server found; add "mcp" after building P-TECHMAP
+    mcp: {server: techmap, search_tool: search_jobs, arg_map: {query: query, country: country, page: page}}
+    rest:
+      adapter: techmap
+      base_url: "https://daily-international-job-postings.p.rapidapi.com/api/v2/jobs/search"
+      static_headers: {X-RapidAPI-Host: "daily-international-job-postings.p.rapidapi.com"}
+      params_static: {isActive: "true", isDuplicate: "false"}
+      response_map:
+        jobs_path: result
+        title: title
+        company: company
+        location: {path: [city, countryCode], transform: join_nonempty}
+        posted_date: dateCreated
+        description: description            # VERIFY field name (markdown)
+        url: url                            # VERIFY: the URL field is not named on the pages read; records without a URL are dropped
+        is_remote: {path: workPlace, transform: equals_remote}
+    auth: {env: [RAPIDAPI_KEY], optional_env: [], pool: true}      # same RapidAPI key as JSearch (needs its own subscription)
+    eligibility: {categories: [all], countries: null}
+    limits: {paid: true, max_requests_per_run: 5, max_queries_per_run: 2, requests_per_second: 1}
+    review: {status: pending, terms_url: "https://api.techmap.io/", reviewed_on: "", notes: "no reselling of raw postings; dateActive is an estimate; Indeed not included"}

@@ -1,0 +1,32 @@
+# Environment - never commit secrets
+.env
+data/sources.local.yaml
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual env (if re-created inside repo)
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Store & output
+store/
+output/
+*.xlsx
+!job_pipeline_build_plan.xlsx
+
+# OS
+.DS_Store
+Thumbs.db

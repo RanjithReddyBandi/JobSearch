@@ -1,0 +1,16 @@
+# Ashby public job boards (no key). Needs data/company_boards.yaml -> ashby: [...]
+sources:
+  - id: ashby_board
+    enabled: true
+    display_name: Ashby public boards
+    kind: ats_board
+    trust: medium
+    access: [mcp, rest]
+    mcp: {server: ats_boards, search_tool: ashby_list_jobs, arg_map: {query: query}}   # add ashby_list_jobs to your own ats_boards server (P-ATS-BOARDS)
+    rest:
+      adapter: ashby
+      base_url: "https://api.ashbyhq.com/posting-api/job-board"
+      query_static: {includeCompensation: "true"}
+    auth: {env: [], pool: false}
+    eligibility: {categories: [engineering, data, product, design, it], requires_company_list: true, company_list_key: ashby}
+    review: {status: pending, terms_url: "https://developers.ashbyhq.com/docs/public-job-posting-api", reviewed_on: "", notes: ""}

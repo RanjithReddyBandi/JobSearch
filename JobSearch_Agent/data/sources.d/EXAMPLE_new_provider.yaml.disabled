@@ -1,0 +1,33 @@
+# Copy to data/sources.d/<id>.yaml (drop the .disabled suffix) to add a provider with NO code change.
+# 1) put the key in .env   2) fill the request/response mapping from the provider's docs
+# 3) python main.py --list-sources   (no network) must show the id as selected or skipped:<reason>
+sources:
+  - id: example_jobs_api
+    enabled: true
+    display_name: Example Jobs
+    kind: aggregator
+    trust: medium
+    access: [rest]                    # add "mcp" later if you build/vet a server
+    rest:
+      adapter: generic
+      request:
+        method: GET
+        url: "https://api.example-jobs.com/v1/search"       # placeholder
+        params: {q: "{query}", where: "{location}", days: "{date_window}", page: "{page}"}
+        headers: {Authorization: "Bearer {env.EXAMPLE_JOBS_API_KEY}"}
+        page_param: page
+        results_per_page: 50
+      response_map:
+        jobs_path: "data.jobs"
+        title: "title"
+        company: "employer.name"
+        location: "location"
+        url: "apply_url"
+        posted_date: "published_at"
+        description: "body_html"
+        salary_min: "pay.min"
+        salary_max: "pay.max"
+        employment_type: "contract_type"
+    auth: {env: [EXAMPLE_JOBS_API_KEY], pool: true}          # pool: EXAMPLE_JOBS_API_KEY_2, _3 ... also used
+    eligibility: {categories: [all]}
+    review: {terms_url: "https://example-jobs.com/terms", reviewed_on: "YYYY-MM-DD", notes: "API use permitted"}

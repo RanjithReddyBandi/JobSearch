@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1320" viewBox="0 0 1200 1320" role="img" aria-labelledby="title description">
+  <title id="title">Job Search Project Flow</title>
+  <desc id="description">Flowchart of the job search pipeline from user input through normalization, source discovery, scraping, classification, ranking, summarization, and Excel and JSON export.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .box { fill: #f8fafc; stroke: #334155; stroke-width: 2; rx: 12; }
+      .startend { fill: #ecfdf5; stroke: #047857; stroke-width: 2; }
+      .step { fill: #eff6ff; stroke: #2563eb; stroke-width: 2; }
+      .output { fill: #f0fdf4; stroke: #16a34a; stroke-width: 2; }
+      .side { fill: #fff7ed; stroke: #ea580c; stroke-width: 2; }
+      .line { fill: none; stroke: #475569; stroke-width: 2.5; marker-end: url(#arrow); }
+      .dashed { fill: none; stroke: #64748b; stroke-width: 2; stroke-dasharray: 7 6; marker-end: url(#arrow); }
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .heading { font-size: 23px; font-weight: 700; }
+      .body { font-size: 16px; }
+      .small { font-size: 14px; fill: #334155; }
+    </style>
+  </defs>
+
+  <text x="600" y="38" text-anchor="middle" class="heading">Job Search Pipeline</text>
+
+  <rect x="300" y="58" width="600" height="68" rx="34" class="startend"/>
+  <text x="600" y="86" text-anchor="middle" class="heading">Start: User input</text>
+  <text x="600" y="109" text-anchor="middle" class="small">Role title · description · preferences</text>
+
+  <path d="M600 126 V155" class="line"/>
+  <rect x="280" y="160" width="640" height="100" class="step"/>
+  <text x="600" y="190" text-anchor="middle" class="heading">1. Normalize role and build queries</text>
+  <text x="600" y="217" text-anchor="middle" class="body">Clean title · infer seniority/domain · expand synonyms</text>
+  <text x="600" y="241" text-anchor="middle" class="small">Output: normalized title, flags, category, search queries</text>
+
+  <path d="M600 260 V295" class="line"/>
+  <rect x="280" y="300" width="640" height="100" class="step"/>
+  <text x="600" y="330" text-anchor="middle" class="heading">2. Discover eligible job sources</text>
+  <text x="600" y="357" text-anchor="middle" class="body">Check registry · preferences · credentials · access methods</text>
+  <text x="600" y="381" text-anchor="middle" class="small">Output: selected sources, access plan, scrape configuration</text>
+
+  <path d="M600 400 V435" class="line"/>
+  <rect x="280" y="440" width="640" height="100" class="step"/>
+  <text x="600" y="470" text-anchor="middle" class="heading">3. Search and collect jobs</text>
+  <text x="600" y="497" text-anchor="middle" class="body">Query supported REST adapters · normalize job records</text>
+  <text x="600" y="521" text-anchor="middle" class="small">Deduplicate · cap results · filter by date window</text>
+
+  <path d="M600 540 V575" class="line"/>
+  <rect x="280" y="580" width="640" height="82" class="step"/>
+  <text x="600" y="613" text-anchor="middle" class="heading">4. Classify jobs</text>
+  <text x="600" y="641" text-anchor="middle" class="body">Assign canonical category and confidence</text>
+
+  <path d="M600 662 V697" class="line"/>
+  <rect x="280" y="702" width="640" height="82" class="step"/>
+  <text x="600" y="735" text-anchor="middle" class="heading">5. Rank jobs</text>
+  <text x="600" y="763" text-anchor="middle" class="body">Score relevance and sort highest to lowest</text>
+
+  <path d="M600 784 V819" class="line"/>
+  <rect x="280" y="824" width="640" height="100" class="step"/>
+  <text x="600" y="854" text-anchor="middle" class="heading">6. Summarize selected jobs</text>
+  <text x="600" y="881" text-anchor="middle" class="body">Use configured LLM provider when enabled</text>
+  <text x="600" y="905" text-anchor="middle" class="small">Otherwise use a title-and-company fallback</text>
+
+  <path d="M600 924 V959" class="line"/>
+  <rect x="280" y="964" width="640" height="82" class="step"/>
+  <text x="600" y="997" text-anchor="middle" class="heading">7. Export results</text>
+  <text x="600" y="1025" text-anchor="middle" class="body">Write job data and run metadata</text>
+
+  <path d="M600 1046 V1081" class="line"/>
+  <rect x="300" y="1086" width="600" height="78" rx="12" class="output"/>
+  <text x="600" y="1118" text-anchor="middle" class="heading">Excel workbook + JSON file</text>
+  <text x="600" y="1146" text-anchor="middle" class="small">output/&lt;timestamp&gt;/</text>
+
+  <rect x="40" y="460" width="190" height="64" rx="10" class="side"/>
+  <text x="135" y="486" text-anchor="middle" class="body">Supported REST</text>
+  <text x="135" y="508" text-anchor="middle" class="body">job sources</text>
+  <path d="M230 492 H276" class="dashed"/>
+
+  <rect x="970" y="175" width="190" height="64" rx="10" class="side"/>
+  <text x="1065" y="201" text-anchor="middle" class="body">Optional Groq /</text>
+  <text x="1065" y="223" text-anchor="middle" class="body">Gemini provider</text>
+  <path d="M970 207 H944 V874 H924" class="dashed"/>
+
+  <rect x="280" y="1210" width="640" height="72" rx="10" class="box"/>
+  <text x="600" y="1240" text-anchor="middle" class="body">Each step runs through a wrapper that extracts inputs, merges outputs,</text>
+  <text x="600" y="1265" text-anchor="middle" class="body">and records timing; warnings and errors are accumulated in pipeline state.</text>
+</svg>

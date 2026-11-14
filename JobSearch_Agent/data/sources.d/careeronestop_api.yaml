@@ -1,0 +1,28 @@
+# CareerOneStop Job V2 (US). Free with registration. Description is a 250-char snippet.
+sources:
+  - id: careeronestop_api
+    enabled: true
+    display_name: CareerOneStop
+    kind: government
+    trust: high
+    access: [rest]
+    rest:
+      adapter: careeronestop
+      base_url: "https://api.careeronestop.org/v2/jobsearch"
+      path_template: "{user_id}/{keyword}/{location}/{radius}/acquisitiondate/DESC/{start}/{page_size}/{days}"
+      query_static: {enableJobDescriptionSnippet: "true", showFilters: "false", enableMetaData: "false"}
+      defaults: {radius: 25, page_size: 100, max_start_record: 500}
+      response_map:
+        jobs_path: Jobs
+        title: JobTitle
+        company: Company
+        location: Location
+        url: URL
+        posted_date: AcquisitionDate
+        description: DescriptionSnippet
+        external_id: JvId
+      description_truncated: true
+    auth: {env: [CAREERONESTOP_USER_ID, CAREERONESTOP_API_TOKEN], pool: false}
+    eligibility: {countries: [us], categories: [all]}
+    limits: {requests_per_second: 2}
+    review: {status: pending, terms_url: "https://www.careeronestop.org/Developers/WebAPI/web-api.aspx", reviewed_on: "", notes: "registration required; cite MetaData if shown"}

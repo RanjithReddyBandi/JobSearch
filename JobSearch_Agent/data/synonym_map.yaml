@@ -1,0 +1,6 @@
+﻿# Simple synonym ↔ abbreviation map for safe expansion (max 6 entries)
+fde: ["forward deployed engineer", "implementation engineer"]
+swe: ["software engineer"]
+qa: ["quality assurance"]
+ux: ["user experience"]
+ai: ["artificial intelligence"]

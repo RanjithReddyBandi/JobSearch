@@ -1,0 +1,102 @@
+# Shipped defaults — reproduce the v2 routing. Edit, or add providers in data/sources.d/*.yaml
+# (later files override earlier ones by id; data/sources.local.yaml is git-ignored).
+# Verify every provider's current terms, limits and endpoints; `review.reviewed_on` records when you did.
+version: 3
+sources:
+  - id: adzuna_api
+    enabled: true
+    display_name: Adzuna
+    kind: aggregator
+    trust: high
+    access: [mcp, rest]
+    mcp:
+      server: adzuna                  # community server (pinned+vetted) or your own (prompt P-ADZUNA)
+      search_tool: search_jobs        # CONFIRM the real tool name of the server you pin
+      detail_tool: null
+      arg_map: {query: what, location: where, date_window: max_days_old, page: page, country: country}
+      response_map: {jobs_path: results, title: title, company: company.display_name,
+                     location: location.display_name, url: redirect_url, posted_date: created,
+                     description: description, salary_min: salary_min, salary_max: salary_max}
+    rest: {adapter: adzuna, base_url: "https://api.adzuna.com/v1/api/jobs"}
+    auth: {env: [ADZUNA_APP_ID, ADZUNA_APP_KEY], optional_env: [], pool: true}
+    eligibility:
+      countries: [us, gb, ca, au, de, fr, in, nl, pl, br, it, nz, sg, za, at, ch, mx, ru]   # verify
+      categories: [all]
+    rest_options:                     # v3.1 enhancements (VERIFY each param against current docs)
+      extra_countries_env: ADZUNA_EXTRA_COUNTRIES   # comma list, e.g. gb,ca (must be in eligibility.countries)
+      first_query_param: what_phrase
+      synonyms_param: what_or
+      sort_by: date
+      results_per_page: 50
+      category_map: {}                # e.g. {engineering: it-jobs}; fill from Adzuna's category list
+    limits: {requests_per_second: 1, max_requests_per_run: 20}
+    review: {status: pending, terms_url: "https://developer.adzuna.com/", reviewed_on: "", notes: "fill in after reading the terms"}
+
+  - id: jsearch_api
+    enabled: true
+    display_name: JSearch (RapidAPI)
+    kind: aggregator
+    trust: high
+    access: [mcp, rest]
+    mcp:
+      server: jsearch
+      search_tool: search_jobs        # CONFIRM against the pinned server (auto-generated names may differ)
+      arg_map: {query: query, page: page}
+      response_map: {jobs_path: data, title: job_title, company: employer_name, location: job_city,
+                     url: job_apply_link, posted_date: job_posted_at_datetime_utc, description: job_description,
+                     salary_min: job_min_salary, salary_max: job_max_salary}
+    rest: {adapter: jsearch, base_url: "https://jsearch.p.rapidapi.com"}
+    auth: {env: [RAPIDAPI_KEY], optional_env: [RAPIDAPI_HOST], pool: true}
+    eligibility: {categories: [all]}
+    limits: {daily_quota: null}       # free tiers are small: set your plan's limit here
+    review: {status: pending, terms_url: "https://rapidapi.com/", reviewed_on: "", notes: ""}
+
+  - id: usajobs_api
+    enabled: true
+    display_name: USAJOBS
+    kind: government
+    trust: high
+    access: [mcp, rest]
+    mcp: {server: usajobs, search_tool: search_jobs, arg_map: {query: query, location: location, date_window: date_window_days, page: page}}
+    rest: {adapter: usajobs, base_url: "https://data.usajobs.gov/api/search"}
+    auth: {env: [USAJOBS_API_KEY, USAJOBS_USER_AGENT_EMAIL], pool: false}
+    eligibility: {categories: [government], countries: [us], requires_flag: null}   # also selected when include_government=true
+    review: {status: pending, terms_url: "https://developer.usajobs.gov/", reviewed_on: "", notes: ""}
+
+  - id: the_muse_api
+    enabled: true
+    display_name: The Muse
+    kind: niche
+    trust: medium
+    access: [mcp, rest]
+    mcp: {server: the_muse, search_tool: search_jobs, arg_map: {query: query, location: location, page: page}}
+    rest: {adapter: themuse, base_url: "https://www.themuse.com/api/public/jobs"}
+    auth: {env: [], optional_env: [THE_MUSE_API_KEY], pool: false}
+    eligibility:
+      categories: [business, sales, marketing, hr, finance, operations, customer_support, legal, healthcare, education, leadership, other]
+    review: {status: pending, terms_url: "https://www.themuse.com/developers/api/v2", reviewed_on: "", notes: "attribution may be required"}
+
+  - id: greenhouse_board
+    enabled: true
+    display_name: Greenhouse public boards
+    kind: ats_board
+    trust: medium
+    access: [mcp, rest]
+    mcp: {server: ats_boards, search_tool: greenhouse_list_jobs, arg_map: {query: query, page: page}}
+    rest: {adapter: greenhouse, base_url: "https://boards-api.greenhouse.io/v1/boards"}
+    auth: {env: [], pool: false}
+    eligibility: {categories: [engineering, data, product, design, it], requires_company_list: true, company_list_key: greenhouse}
+    review: {status: pending, terms_url: "https://developers.greenhouse.io/job-board.html", reviewed_on: "", notes: ""}
+
+  - id: lever_board
+    enabled: true
+    display_name: Lever public postings
+    kind: ats_board
+    trust: medium
+    access: [mcp, rest]
+    mcp: {server: ats_boards, search_tool: lever_list_jobs, arg_map: {query: query, page: page}}
+    rest: {adapter: lever, base_url: "https://api.lever.co/v0/postings"}
+    auth: {env: [], pool: false}
+    eligibility: {categories: [engineering, data, product, design, it], requires_company_list: true, company_list_key: lever}
+    rest_options: {regions: {global: "https://api.lever.co/v0/postings", eu: "https://api.eu.lever.co/v0/postings"}, max_parallel_boards: 4}   # VERIFY eu host
+    review: {status: pending, terms_url: "https://github.com/lever/postings-api", reviewed_on: "", notes: ""}

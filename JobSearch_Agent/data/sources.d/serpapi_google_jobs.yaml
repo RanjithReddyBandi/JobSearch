@@ -1,0 +1,33 @@
+# SerpApi -> Google Jobs. PAID per search; see 11.Provider_Adapters_Catalog.MD §3.3. Terms review pending.
+sources:
+  - id: serpapi_google_jobs
+    enabled: true
+    display_name: SerpApi (Google Jobs)
+    kind: aggregator
+    trust: medium
+    access: [mcp, rest]
+    mcp:
+      server: serpapi                     # official server (serpapi/serpapi-mcp); remote use needs approval, see mcp_servers.yaml
+      search_tool: search
+      static_args: {params: {engine: google_jobs}, mode: complete, output: json}   # VERIFY arg names/modes against the server's schema
+      arg_map: {query: params.q, location: params.location, country: params.gl, page_token: params.next_page_token}
+      response_map:
+        jobs_path: jobs_results
+        title: title
+        company: company_name
+        location: location
+        description: description
+        url: {path: apply_options, transform: first_of, key: link}
+        posted_date: {path: detected_extensions.posted_at, transform: relative_date}
+        employment_type: detected_extensions.schedule_type
+        is_remote: detected_extensions.work_from_home
+        external_id: job_id
+      next_page_path: serpapi_pagination.next_page_token
+    rest:
+      adapter: serpapi_google_jobs
+      base_url: "https://serpapi.com/search"
+      params_static: {engine: google_jobs, hl: en}
+    auth: {env: [SERPAPI_API_KEY], optional_env: [], pool: true}
+    eligibility: {categories: [all]}      # add wide_only: true to keep it out of standard searches
+    limits: {paid: true, max_requests_per_run: 8, max_queries_per_run: 2, requests_per_second: 1}
+    review: {status: pending, terms_url: "https://serpapi.com/", reviewed_on: "", notes: "Google Jobs aggregates third-party sites: decide if this fits your compliance rule"}

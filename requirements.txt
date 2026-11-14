@@ -1,0 +1,16 @@
+langchain>=0.3
+langchain-core>=0.3
+langgraph>=0.2
+langsmith>=0.3
+pydantic>=2.5
+openpyxl>=3.1
+pandas>=2.0
+PyYAML>=6.0
+sqlalchemy>=2.0
+langchain-mcp-adapters>=0.1
+requests>=2.31
+python-dotenv>=1.0
+certifi>=2024
+charset-normalizer>=3.2
+idna>=3.6
+urllib3>=2.1

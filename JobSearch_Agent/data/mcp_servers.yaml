@@ -1,0 +1,55 @@
+# MCP servers the Step 3 client may start. Replace <PINNED_...> placeholders after VETTING each third-party server
+# (prompt E in 9.MCP_Server_Build_Prompts.MD). Never use @latest. env_from is an allowlist: the child process gets
+# only PATH, HOME and these variables. Remote (streamable_http) servers stay off unless ALLOW_REMOTE_MCP=true.
+version: 1
+servers:
+  adzuna:                       # community server (e.g. fabioba/mcp-adzuna) — or your own from prompt P-ADZUNA
+    transport: stdio
+    command: uvx
+    args: ["--from", "git+https://github.com/fabioba/mcp-adzuna.git@<PINNED_COMMIT_SHA>", "mcp-adzuna"]
+    env_from: [ADZUNA_APP_ID, ADZUNA_APP_KEY]
+    vetted: null                # fill: {by, on, commit, notes}. Until filled, Step 2 skips this server (REST is used)
+  jsearch:                      # community server (e.g. bach-jsearch) — or your own from prompt P-JSEARCH
+    transport: stdio
+    command: uvx
+    args: ["--from", "bach-jsearch==<PINNED_VERSION>", "bach_jsearch"]
+    env_from: [RAPIDAPI_KEY]
+    env_rename: {RAPIDAPI_KEY: API_KEY}
+    vetted: null
+  usajobs:                      # your own server (prompt P-USAJOBS)
+    transport: stdio
+    command: python
+    args: ["-m", "job_mcp_servers.usajobs"]
+    env_from: [USAJOBS_API_KEY, USAJOBS_USER_AGENT_EMAIL]
+    local: true                 # first-party code in this repo: no `vetted` needed
+  the_muse:                     # your own server (prompt P-MUSE)
+    transport: stdio
+    command: python
+    args: ["-m", "job_mcp_servers.the_muse"]
+    env_from: [THE_MUSE_API_KEY]
+    local: true
+  serpapi:                      # OFFICIAL SerpApi MCP server (serpapi/serpapi-mcp, MIT). Tool: `search` (params.engine=google_jobs)
+    transport: streamable_http  # hosted; the same vendor already receives your key on REST. Set remote_approved: true to allow.
+    url: "https://mcp.serpapi.com/mcp"
+    headers_from: {Authorization: "Bearer {env.SERPAPI_API_KEY}"}
+    env_from: [SERPAPI_API_KEY]
+    remote_approved: false      # remote servers stay off until you approve (or set ALLOW_REMOTE_MCP=true)
+    vetted: null                # fill: {by, on, version}
+    # Self-hosted alternative (no third-party hop): transport: stdio, command: uv, args: ["run","--directory","<path to serpapi-mcp>","src/server.py"], env_from: [SERPAPI_API_KEY]
+  ats_boards:                   # your own server (prompt P-ATS-BOARDS): Greenhouse + Lever + Ashby public boards
+    transport: stdio
+    command: python
+    args: ["-m", "job_mcp_servers.ats_boards"]
+    env_from: []
+    env_fixed: {BOARDS_FILE: "data/company_boards.yaml"}    # non-secret settings
+    local: true
+  techmap:                      # optional own server (prompt P-TECHMAP); until built, techmap_api uses REST only
+    transport: stdio
+    command: python
+    args: ["-m", "job_mcp_servers.techmap"]
+    env_from: [RAPIDAPI_KEY]
+    local: true
+  # careeronestop, arbeitsagentur, careerjet: REST only by default; build servers with prompts P-CAREERONESTOP,
+  # P-ARBEITSAGENTUR, P-CAREERJET if you want them behind MCP too.
+  # Alternative for Ashby: mcp-ashby (public boards, no key). Pin the version and vet it first:
+  # ashby_community: {transport: stdio, command: npx, args: ["-y", "mcp-ashby@<PINNED_VERSION>"], env_from: [], vetted: null}

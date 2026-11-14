@@ -1,0 +1,5 @@
+.env
+data/sources.local.yaml
+store/
+output/
+__pycache__/

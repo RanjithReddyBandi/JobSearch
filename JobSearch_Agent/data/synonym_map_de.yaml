@@ -1,0 +1,17 @@
+# Starter German title translations for sources with query_locale: de (extend as needed). Token/phrase matched, both directions not required.
+version: 1
+phrases:
+  software engineer: [Softwareentwickler, Software Engineer, Softwareingenieur]
+  data analyst: [Datenanalyst, Data Analyst]
+  data scientist: [Data Scientist]
+  data engineer: [Dateningenieur, Data Engineer]
+  devops engineer: [DevOps Ingenieur, DevOps Engineer]
+  product manager: [Produktmanager, Product Manager]
+  project manager: [Projektleiter, Projektmanager]
+  account manager: [Kundenbetreuer, Key Account Manager]
+  sales engineer: [Vertriebsingenieur, Sales Engineer]
+  customer support: [Kundenservice, Kundenbetreuung]
+  accountant: [Buchhalter, Finanzbuchhalter]
+  recruiter: [Personalreferent, Recruiter]
+  designer: [Designer, Grafikdesigner]
+  qa engineer: [Qualitaetssicherung, Software Tester]

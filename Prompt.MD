@@ -1,0 +1,4 @@
+Generate production-ready Python code that is clean, modular, well-documented, and easy to understand. Follow PEP 8, use type hints, implement robust exception handling and structured logging, and add detailed docstrings/comments for every class, method, and function. Validate inputs, follow SOLID and DRY principles, and prioritize maintainability and testability. Do not execute any code, commands, API calls, or file modifications without explicit user confirmation.
+
+1. RoleQueryNormalizer_Agent
+lets work on the 1.RoleQueryNormalizer_Agent.py which is under JobSearch_Agent folder. requirement is given in the 1.RoleQueryNormalizer_Prompting.MD overall objective of the Jobsearch workflow is given in the Unified_LangGraph_Workflow.MD, UnifiedLangGraph_Workflow_Plan.MD, UnifiedLangGraphWorkflow.MD, unifiedstateschema_Plan.MD, WrapperFunctions_Plan.MD and WrapperFunctions_UnifiedState_AgentState_.MD. Plan the steps and share the plan.

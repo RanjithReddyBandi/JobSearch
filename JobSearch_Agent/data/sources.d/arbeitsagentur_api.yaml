@@ -1,0 +1,31 @@
+# Bundesagentur fuer Arbeit "Jobsuche" (Germany). Documented public client key; VERIFY paths and response fields.
+sources:
+  - id: arbeitsagentur_api
+    enabled: true
+    display_name: Arbeitsagentur (Jobsuche)
+    kind: government
+    trust: high
+    access: [rest]
+    query_locale: de
+    rest:
+      adapter: arbeitsagentur
+      base_url: "https://rest.arbeitsagentur.de/jobboerse/jobsuche-service"
+      search_path: "/pc/v4/jobs"                 # docs also show /pc/v6/jobs: VERIFY which is live
+      detail_path: "/pc/v4/jobdetails/{b64_refnr}"
+      static_headers: {X-API-Key: "jobboerse-jobsuche"}   # publicly documented client key, not a secret
+      params_static: {angebotsart: "1", size: "50"}
+      max_published_days: 100
+      response_map:                                # VERIFY against a recorded fixture
+        jobs_path: stellenangebote
+        title: titel
+        company: arbeitgeber
+        location: arbeitsort.ort
+        posted_date: aktuelleVeroeffentlichungsdatum
+        external_id: refnr
+        url: {path: externeUrl, fallback_template: "https://www.arbeitsagentur.de/jobsuche/jobdetail/{refnr}"}
+    detail:
+      description_path: stellenangebotsBeschreibung
+    auth: {env: [], optional_env: [ARBEITSAGENTUR_API_KEY], pool: false}
+    eligibility: {countries: [de], categories: [all]}
+    limits: {requests_per_second: 1, detail_cap: 40}
+    review: {status: pending, terms_url: "https://github.com/bundesAPI/jobsuche-api", reviewed_on: "", notes: "community-documented API; no terms found on the page read"}

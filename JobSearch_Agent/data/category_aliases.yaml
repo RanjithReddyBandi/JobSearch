@@ -1,0 +1,12 @@
+﻿# Minimal category aliases for tests
+"data analyst": data
+"product manager": product
+"project manager": business
+"software engineer": engineering
+"designer": design
+"build engineer": engineering
+"operations": operations
+"sales": sales
+"account manager": business
+"data": data
+"engineering": engineering
