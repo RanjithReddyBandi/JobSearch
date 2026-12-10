@@ -1,6 +1,6 @@
 # JobSearch
 
-A local, end-to-end job-search pipeline that discovers, scrapes, classifies, ranks, summarizes, and exports job opportunities for any requested role. Built on LangChain/LangGraph agents with MCP-backed job sources, plus a FastAPI backend and a React (Vite) web UI.
+End-to-end job-search pipeline that discovers, scrapes, classifies, ranks, summarizes, and exports job opportunities for any requested role. Built on LangChain/LangGraph agents with MCP-backed job sources, plus a FastAPI backend and a React (Vite) web UI.
 
 ## AI technologies used
 
